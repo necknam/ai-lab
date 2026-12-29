@@ -15,6 +15,13 @@
 
 네 방법 모두 결과는 6개, 한 논문에서 최대 2개입니다. 에이전트가 쓰던 조건과 같습니다. 모델을 이 자료로 학습하거나 설정을 바꿔 가며 고르지 않습니다.
 
+| 모델 | 라이선스 | 크기 |
+| --- | --- | --- |
+| [BAAI/bge-m3](https://huggingface.co/BAAI/bge-m3) | MIT | 약 2.3GB |
+| [BAAI/bge-reranker-v2-m3](https://huggingface.co/BAAI/bge-reranker-v2-m3) | Apache 2.0 | 약 2.3GB |
+
+실제로 쓴 모델의 커밋은 `results/result.json`에 남깁니다.
+
 ## 자료와 질문
 
 - 뇌과학 논문 200편의 문단 8,553개
