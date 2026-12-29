@@ -1,0 +1,188 @@
+{
+  "calls": 560,
+  "styles": {
+    "name": {
+      "calls": 140,
+      "tool_and_args": 0.757,
+      "tool": 0.793,
+      "tool_and_args_hard": 0.721,
+      "no_call_when_none": 0.4,
+      "multiple": 0,
+      "incomplete": 0,
+      "tokens_in": 56952,
+      "tokens_in_per_call": 407,
+      "usd": 0.0085
+    },
+    "short": {
+      "calls": 140,
+      "tool_and_args": 0.757,
+      "tool": 0.786,
+      "tool_and_args_hard": 0.676,
+      "no_call_when_none": 0.5,
+      "multiple": 0,
+      "incomplete": 0,
+      "tokens_in": 69272,
+      "tokens_in_per_call": 495,
+      "usd": 0.0095
+    },
+    "goal": {
+      "calls": 140,
+      "tool_and_args": 0.757,
+      "tool": 0.771,
+      "tool_and_args_hard": 0.676,
+      "no_call_when_none": 0.45,
+      "multiple": 0,
+      "incomplete": 0,
+      "tokens_in": 87472,
+      "tokens_in_per_call": 625,
+      "usd": 0.0115
+    },
+    "full": {
+      "calls": 140,
+      "tool_and_args": 0.843,
+      "tool": 0.843,
+      "tool_and_args_hard": 0.779,
+      "no_call_when_none": 0.5,
+      "multiple": 0,
+      "incomplete": 0,
+      "tokens_in": 206472,
+      "tokens_in_per_call": 1475,
+      "usd": 0.0233
+    }
+  },
+  "differences": {
+    "full-short": {
+      "tasks": 70,
+      "tool_and_args": {
+        "mean": 0.086,
+        "ci95": [
+          0.014,
+          0.164
+        ]
+      },
+      "tool": {
+        "mean": 0.057,
+        "ci95": [
+          -0.007,
+          0.121
+        ]
+      }
+    },
+    "goal-short": {
+      "tasks": 70,
+      "tool_and_args": {
+        "mean": 0.0,
+        "ci95": [
+          -0.071,
+          0.071
+        ]
+      },
+      "tool": {
+        "mean": -0.014,
+        "ci95": [
+          -0.071,
+          0.043
+        ]
+      }
+    },
+    "goal-full": {
+      "tasks": 70,
+      "tool_and_args": {
+        "mean": -0.086,
+        "ci95": [
+          -0.164,
+          -0.014
+        ]
+      },
+      "tool": {
+        "mean": -0.071,
+        "ci95": [
+          -0.143,
+          0.0
+        ]
+      }
+    },
+    "short-name": {
+      "tasks": 70,
+      "tool_and_args": {
+        "mean": 0.0,
+        "ci95": [
+          -0.057,
+          0.05
+        ]
+      },
+      "tool": {
+        "mean": -0.007,
+        "ci95": [
+          -0.057,
+          0.036
+        ]
+      }
+    },
+    "full-name": {
+      "tasks": 70,
+      "tool_and_args": {
+        "mean": 0.086,
+        "ci95": [
+          0.021,
+          0.15
+        ]
+      },
+      "tool": {
+        "mean": 0.05,
+        "ci95": [
+          0.0,
+          0.107
+        ]
+      }
+    }
+  },
+  "confusions": {
+    "name": {
+      "cancel_event -> search_calendar": 6,
+      "update_event -> search_calendar": 6,
+      "none -> search_calendar": 4,
+      "send_email -> find_contact": 3,
+      "none -> find_contact": 2,
+      "none -> search_email": 2,
+      "none -> search_notes": 2,
+      "none -> search_tasks": 2,
+      "save_draft -> find_contact": 1,
+      "update_event -> create_event": 1
+    },
+    "short": {
+      "update_event -> search_calendar": 8,
+      "cancel_event -> search_calendar": 6,
+      "none -> search_notes": 4,
+      "send_email -> find_contact": 4,
+      "none -> find_contact": 2,
+      "none -> search_email": 2,
+      "save_draft -> find_contact": 2,
+      "none -> search_calendar": 1,
+      "none -> search_tasks": 1
+    },
+    "goal": {
+      "update_event -> search_calendar": 6,
+      "cancel_event -> search_calendar": 5,
+      "none -> search_notes": 4,
+      "none -> search_calendar": 3,
+      "save_draft -> find_contact": 3,
+      "send_email -> find_contact": 3,
+      "none -> find_contact": 2,
+      "none -> search_email": 2,
+      "send_message -> find_contact": 2,
+      "find_contact -> search_notes": 1,
+      "update_event -> create_event": 1
+    },
+    "full": {
+      "cancel_event -> search_calendar": 5,
+      "update_event -> search_calendar": 5,
+      "find_contact -> search_notes": 2,
+      "none -> find_contact": 2,
+      "none -> search_calendar": 2,
+      "none -> search_email": 2,
+      "none -> search_notes": 2,
+      "none -> search_tasks": 2
+    }
+  }
+}
