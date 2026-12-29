@@ -44,7 +44,7 @@
 
 ## 자료
 
-- 대여소 위치: [서울시 공공자전거 대여소 정보](https://data.seoul.go.kr/dataList/OA-21235/S/1/datasetView.do)
+- 대여소 위치: [서울시 공공자전거 따릉이 대여소 정보](https://data.seoul.go.kr/dataList/OA-13252/F/1/datasetView.do)의 2026년 6월 기준 파일(이용허락범위 제한 없음)
 - `prepare.py`는 열 이름을 믿지 않고, 값이 위도 37.4~37.7, 경도 126.7~127.2인 열을 찾습니다. 번호는 첫 열입니다. 실행한 뒤 출력된 곳 수와 첫 줄들을 확인합니다.
 
 ## 미리 아는 한계
@@ -60,6 +60,8 @@
 - 정원 20대, 한 곳 최대 10대, OR-Tools 설정은 한 가지만 시험합니다.
 
 ## 실행
+
+OR-Tools 9.15가 파이썬 3.15에는 설치되지 않아 파이썬 3.13에서 실행합니다.
 
 ```
 pip install -r requirements.txt
