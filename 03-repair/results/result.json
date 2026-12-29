@@ -1,0 +1,56 @@
+{
+  "runs": 80,
+  "first_failed": 39,
+  "methods": {
+    "once": {
+      "fixed": 30,
+      "rate": 0.375,
+      "passed_visible_only": 11,
+      "retries": 0,
+      "same_failures_after_retry": 0,
+      "usd": 0.0581,
+      "usd_per_fixed": 0.00194
+    },
+    "blind": {
+      "fixed": 48,
+      "rate": 0.6,
+      "passed_visible_only": 17,
+      "retries": 66,
+      "same_failures_after_retry": 36,
+      "usd": 0.1148,
+      "usd_per_fixed": 0.00239
+    },
+    "read": {
+      "fixed": 63,
+      "rate": 0.787,
+      "passed_visible_only": 17,
+      "retries": 40,
+      "same_failures_after_retry": 0,
+      "usd": 0.0846,
+      "usd_per_fixed": 0.00134
+    }
+  },
+  "differences": {
+    "read-blind": {
+      "mean": 0.188,
+      "ci95": [
+        0.062,
+        0.312
+      ]
+    },
+    "blind-once": {
+      "mean": 0.225,
+      "ci95": [
+        0.113,
+        0.35
+      ]
+    },
+    "read-once": {
+      "mean": 0.412,
+      "ci95": [
+        0.275,
+        0.55
+      ]
+    }
+  }
+}
