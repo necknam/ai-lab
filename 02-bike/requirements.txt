@@ -1,0 +1,6 @@
+holidays
+lightgbm
+numpy
+pandas
+pyarrow
+pytest
