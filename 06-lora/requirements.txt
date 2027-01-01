@@ -1,0 +1,8 @@
+numpy
+openai
+peft
+pytest
+python-dotenv
+torch
+transformers
+bitsandbytes
