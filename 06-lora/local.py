@@ -18,6 +18,7 @@ from score import RESULTS, append, done
 MODEL = "Qwen/Qwen3-0.6B"
 LORA = {"r": 16, "lora_alpha": 32, "lora_dropout": 0.05, "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj"]}
 LR, BATCH, EPOCHS, MIN_STEPS = 2e-4, 16, 3, 200
+MICRO = 4  # 묶음 16개를 4개씩 나눠 계산해 더한다. 그래픽 메모리 8GB에 맞추려는 것이고 학습 설정은 같다
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 DTYPE = torch.bfloat16
 
@@ -71,15 +72,18 @@ def train(rows, seed, tok, ids):
         order = torch.randperm(len(rows)).tolist()
         for i in range(0, len(rows), BATCH):
             batch = [rows[j] for j in order[i:i + BATCH]]
-            with torch.autocast(DEVICE, DTYPE):
-                out = logits(model, tok, [r[1] for r in batch], ids)
-            loss = torch.nn.functional.cross_entropy(out, torch.tensor([r[2] for r in batch], device=DEVICE))
-            loss.backward()
+            for k in range(0, len(batch), MICRO):
+                part = batch[k:k + MICRO]
+                with torch.autocast(DEVICE, DTYPE):
+                    out = logits(model, tok, [r[1] for r in part], ids)
+                target = torch.tensor([r[2] for r in part], device=DEVICE)
+                loss = torch.nn.functional.cross_entropy(out, target, reduction="sum") / len(batch)
+                loss.backward()
+                total += loss.item()
             torch.nn.utils.clip_grad_norm_(params, 1.0)
             optimizer.step()
             schedule.step()
             optimizer.zero_grad()
-            total += loss.item()
     return model, {"steps": steps, "epochs": epochs, "train_seconds": round(time.time() - start, 1),
                    "mean_loss": round(total / steps, 4)}
 
