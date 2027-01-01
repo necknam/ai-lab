@@ -54,12 +54,24 @@ def check(rows, recent):
 
 # 학습과 예측 -----------------------------------------------------------------
 
+def fill(y):
+    """자료가 없는 날을 지난주 같은 요일로 채운다. 특징을 만들 때만 쓰고 학습의 정답과 채점에는 쓰지 않는다.
+
+    모델은 어제 자료가 빈 상황을 배운 적이 없어서, 비워 두면 다음 날 예측이 크게 빗나간다.
+    """
+    y = y.copy()
+    for d in range(7, y.shape[1]):
+        if np.isnan(y[:, d]).all():
+            y[:, d] = y[:, d - 7]
+    return y
+
+
 def table(rows, weather, last):
-    """START부터 last까지의 실제 값 y와 특징 f. 아직 오지 않은 날은 빈 값이다."""
+    """START부터 last까지의 실제 값 y와 특징 f. 아직 오지 않은 날의 y는 빈 값이다."""
     days = pd.date_range(START, last)
     stations = np.sort(rows["station"].unique())
     y = grid(rows, stations, days)
-    return y, build(y, days, weather), days, stations
+    return y, build(fill(y), days, weather), days, stations
 
 
 def matrix(f, base, mask):

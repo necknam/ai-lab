@@ -102,3 +102,12 @@ def test_bad_day_is_kept_out_and_served():
     assert web.get("/forecast/999", params={"date": "2026-01-02"}).status_code == 404
     assert web.get("/forecast/1", params={"date": "2026-03-01"}).status_code == 404
     assert web.get("/health").json() == {"latest_forecast": "2026-01-02"}
+
+
+def test_missing_day_is_filled_for_features_only():
+    """버린 날은 지난주 같은 요일로 채워 특징을 만든다. 정답은 빈 채로 두어 학습과 채점에 쓰지 않는다."""
+    rows, weather = fake()
+    y, f, days, _ = p.table(rows[rows["date"] != "2026-01-09"], weather, "2026-01-31")
+    d = days.get_loc(pd.Timestamp("2026-01-09"))
+    assert np.isnan(y[:, d]).all() and not usable(y, f)[:, d].any()
+    assert np.array_equal(f["lag1"][:, d + 1], y[:, d - 7])
