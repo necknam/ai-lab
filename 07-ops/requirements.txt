@@ -1,0 +1,11 @@
+apache-airflow==3.4.1
+fastapi
+holidays
+httpx
+lightgbm
+mlflow
+numpy
+pandas
+pyarrow
+pytest
+uvicorn

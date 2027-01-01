@@ -4,3 +4,4 @@ __pycache__/
 .env
 cache/
 04-truck/stations.csv
+07-ops/data/
