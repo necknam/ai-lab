@@ -1,0 +1,333 @@
+{
+ "test": 1000,
+ "test_labels": {
+  "정치": 83,
+  "경제": 156,
+  "사회": 402,
+  "생활문화": 144,
+  "세계": 92,
+  "IT과학": 65,
+  "스포츠": 58
+ },
+ "methods": {
+  "small_prompt": {
+   "runs": 1,
+   "macro_f1": 0.0219,
+   "ci95": [
+    0.0177,
+    0.026
+   ],
+   "each_run": [
+    0.0219
+   ],
+   "accuracy": 0.083,
+   "f1_by_label": {
+    "정치": 0.153,
+    "경제": 0.0,
+    "사회": 0.0,
+    "생활문화": 0.0,
+    "세계": 0.0,
+    "IT과학": 0.0,
+    "스포츠": 0.0
+   },
+   "info": [
+    {
+     "seed": 0,
+     "ms_per_title": 30.2,
+     "weights_mb": 1137
+    }
+   ]
+  },
+  "lora_70": {
+   "runs": 3,
+   "macro_f1": 0.6073,
+   "ci95": [
+    0.5796,
+    0.6334
+   ],
+   "each_run": [
+    0.5749,
+    0.6015,
+    0.6456
+   ],
+   "accuracy": 0.6427,
+   "f1_by_label": {
+    "정치": 0.598,
+    "경제": 0.654,
+    "사회": 0.72,
+    "생활문화": 0.575,
+    "세계": 0.505,
+    "IT과학": 0.517,
+    "스포츠": 0.682
+   },
+   "info": [
+    {
+     "seed": 0,
+     "ms_per_title": 50.1,
+     "weights_mb": 1154,
+     "steps": 200,
+     "epochs": 40,
+     "train_seconds": 113.5,
+     "mean_loss": 0.2899
+    },
+    {
+     "seed": 1,
+     "ms_per_title": 48.7,
+     "weights_mb": 1154,
+     "steps": 200,
+     "epochs": 40,
+     "train_seconds": 117.1,
+     "mean_loss": 0.3035
+    },
+    {
+     "seed": 2,
+     "ms_per_title": 47.1,
+     "weights_mb": 1154,
+     "steps": 200,
+     "epochs": 40,
+     "train_seconds": 113.5,
+     "mean_loss": 0.2542
+    }
+   ]
+  },
+  "lora_700": {
+   "runs": 3,
+   "macro_f1": 0.7584,
+   "ci95": [
+    0.7334,
+    0.7815
+   ],
+   "each_run": [
+    0.7516,
+    0.7668,
+    0.7568
+   ],
+   "accuracy": 0.7687,
+   "f1_by_label": {
+    "정치": 0.711,
+    "경제": 0.773,
+    "사회": 0.797,
+    "생활문화": 0.739,
+    "세계": 0.746,
+    "IT과학": 0.733,
+    "스포츠": 0.81
+   },
+   "info": [
+    {
+     "seed": 0,
+     "ms_per_title": 47.0,
+     "weights_mb": 1154,
+     "steps": 220,
+     "epochs": 5,
+     "train_seconds": 154.1,
+     "mean_loss": 0.6204
+    },
+    {
+     "seed": 1,
+     "ms_per_title": 57.7,
+     "weights_mb": 1154,
+     "steps": 220,
+     "epochs": 5,
+     "train_seconds": 145.7,
+     "mean_loss": 0.6342
+    },
+    {
+     "seed": 2,
+     "ms_per_title": 46.6,
+     "weights_mb": 1154,
+     "steps": 220,
+     "epochs": 5,
+     "train_seconds": 150.6,
+     "mean_loss": 0.6024
+    }
+   ]
+  },
+  "lora_7000": {
+   "runs": 3,
+   "macro_f1": 0.826,
+   "ci95": [
+    0.8019,
+    0.849
+   ],
+   "each_run": [
+    0.8175,
+    0.8364,
+    0.8241
+   ],
+   "accuracy": 0.835,
+   "f1_by_label": {
+    "정치": 0.786,
+    "경제": 0.837,
+    "사회": 0.856,
+    "생활문화": 0.807,
+    "세계": 0.837,
+    "IT과학": 0.815,
+    "스포츠": 0.844
+   },
+   "info": [
+    {
+     "seed": 0,
+     "ms_per_title": 46.1,
+     "weights_mb": 1154,
+     "steps": 1314,
+     "epochs": 3,
+     "train_seconds": 823.4,
+     "mean_loss": 0.5215
+    },
+    {
+     "seed": 1,
+     "ms_per_title": 48.8,
+     "weights_mb": 1154,
+     "steps": 1314,
+     "epochs": 3,
+     "train_seconds": 842.0,
+     "mean_loss": 0.5314
+    },
+    {
+     "seed": 2,
+     "ms_per_title": 47.9,
+     "weights_mb": 1154,
+     "steps": 1314,
+     "epochs": 3,
+     "train_seconds": 823.8,
+     "mean_loss": 0.519
+    }
+   ]
+  },
+  "lora_7000_4bit": {
+   "runs": 3,
+   "macro_f1": 0.8006,
+   "ci95": [
+    0.776,
+    0.824
+   ],
+   "each_run": [
+    0.801,
+    0.8024,
+    0.7983
+   ],
+   "accuracy": 0.8123,
+   "f1_by_label": {
+    "정치": 0.776,
+    "경제": 0.816,
+    "사회": 0.845,
+    "생활문화": 0.75,
+    "세계": 0.796,
+    "IT과학": 0.817,
+    "스포츠": 0.806
+   },
+   "info": [
+    {
+     "seed": 0,
+     "ms_per_title": 59.4,
+     "weights_mb": 524
+    },
+    {
+     "seed": 1,
+     "ms_per_title": 59.5,
+     "weights_mb": 524
+    },
+    {
+     "seed": 2,
+     "ms_per_title": 63.0,
+     "weights_mb": 524
+    }
+   ]
+  },
+  "big_prompt": {
+   "runs": 1,
+   "macro_f1": 0.7875,
+   "ci95": [
+    0.758,
+    0.8168
+   ],
+   "each_run": [
+    0.7875
+   ],
+   "accuracy": 0.802,
+   "f1_by_label": {
+    "정치": 0.706,
+    "경제": 0.807,
+    "사회": 0.831,
+    "생활문화": 0.832,
+    "세계": 0.609,
+    "IT과학": 0.77,
+    "스포츠": 0.957
+   },
+   "info": {
+    "usd": 0.0398,
+    "median_ms": 776.0,
+    "invalid": 0,
+    "models": [
+     "gpt-6-luna"
+    ]
+   }
+  },
+  "big_few": {
+   "runs": 1,
+   "macro_f1": 0.8288,
+   "ci95": [
+    0.8019,
+    0.8542
+   ],
+   "each_run": [
+    0.8288
+   ],
+   "accuracy": 0.827,
+   "f1_by_label": {
+    "정치": 0.768,
+    "경제": 0.83,
+    "사회": 0.836,
+    "생활문화": 0.822,
+    "세계": 0.783,
+    "IT과학": 0.797,
+    "스포츠": 0.966
+   },
+   "info": {
+    "usd": 0.0727,
+    "median_ms": 739.0,
+    "invalid": 0,
+    "models": [
+     "gpt-6-luna"
+    ]
+   }
+  }
+ },
+ "differences": {
+  "lora_7000 - big_prompt": {
+   "diff": 0.0385,
+   "ci95": [
+    0.008,
+    0.0692
+   ]
+  },
+  "lora_7000 - big_few": {
+   "diff": -0.0028,
+   "ci95": [
+    -0.0287,
+    0.0241
+   ]
+  },
+  "lora_7000 - small_prompt": {
+   "diff": 0.8041,
+   "ci95": [
+    0.7797,
+    0.827
+   ]
+  },
+  "lora_7000_4bit - lora_7000": {
+   "diff": -0.0254,
+   "ci95": [
+    -0.04,
+    -0.0118
+   ]
+  },
+  "big_few - big_prompt": {
+   "diff": 0.0414,
+   "ci95": [
+    0.0213,
+    0.063
+   ]
+  }
+ }
+}
