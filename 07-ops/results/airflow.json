@@ -1,0 +1,11 @@
+{
+ "first": "2026-01-01", "last": "2026-02-14", "dag_runs": 45, "succeeded": 45,
+ "alerts": [
+  {"date": "2026-01-07", "kind": "다시 학습", "text": "최근 7일 예측 합계가 실제보다 -12.5%"},
+  {"date": "2026-02-09", "kind": "다시 학습", "text": "최근 7일 예측 합계가 실제보다 -10.4%"},
+  {"date": "2026-02-12", "kind": "자료 이상", "text": "대여 건수가 평소의 22.17배"}
+ ],
+ "same_as_replay_through": "2026-02-11", "max_relative_difference": 1.4e-07,
+ "day_after_dropped_data": {"date": "2026-02-13", "actual": 14025, "forecast_with_all_data": 13338, "forecast_with_blank": 4045},
+ "note": "버린 날을 비워 두던 때(a1cf7f4)의 실행이다. 7f0fc16에서 고쳤고, 고친 효과는 missing_day.json에서 쟀다."
+}
